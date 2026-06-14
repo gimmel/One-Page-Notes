@@ -1,0 +1,44 @@
+/* Standard-Theme */
+:root {
+	--color-bg:          #ffffff;
+	--color-surface:     #f8f9fa;
+	--color-surface-alt: #f0f2f4;
+	--color-border:      #e1e4e8;
+	--color-text:        #24292e;
+	--color-text-muted:  #6a737d;
+	--color-accent:      #0366d6;
+	--color-hover:       rgba(0,0,0,0.06);
+
+	--font-ui:   system-ui, sans-serif;
+	--font-mono: 'Fira Code', 'Cascadia Code', monospace;
+
+	font-family: var(--font-ui);
+	font-size: 15px;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+	--color-bg:          #0d1117;
+	--color-surface:     #161b22;
+	--color-surface-alt: #21262d;
+	--color-border:      #30363d;
+	--color-text:        #e6edf3;
+	--color-text-muted:  #8b949e;
+	--color-accent:      #58a6ff;
+	--color-hover:       rgba(255,255,255,0.06);
+}
+
+/* Weitere Themes werden dynamisch geladen */
+/* z.B. /themes/solarized.css, /themes/nord.css */
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background: var(--color-bg);
+	color: var(--color-text);
+	overflow: hidden;
+}

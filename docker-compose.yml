@@ -1,0 +1,70 @@
+services:
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - php
+      - frontend
+
+  php:
+    build:
+      context: ./backend
+      dockerfile: ../docker/php/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./backend:/var/www/backend:cached
+      - jwt_keys:/var/www/backend/config/jwt
+    environment:
+      APP_ENV: ${APP_ENV:-prod}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: postgresql://${DB_USER}:${DB_PASS}@db:5432/${DB_NAME}
+      DATABASE_SERVER_VERSION: "16"
+      JWT_PASSPHRASE: ${JWT_PASSPHRASE}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY}
+      DEFAULT_URI: ${DEFAULT_URI:-https://localhost}
+      OAUTH_GOOGLE_ID: ${OAUTH_GOOGLE_ID:-}
+      OAUTH_GOOGLE_SECRET: ${OAUTH_GOOGLE_SECRET:-}
+      OAUTH_GITHUB_ID: ${OAUTH_GITHUB_ID:-}
+      OAUTH_GITHUB_SECRET: ${OAUTH_GITHUB_SECRET:-}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-https://localhost}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-/api}
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_DB: ${DB_NAME}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+  jwt_keys:

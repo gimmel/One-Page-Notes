@@ -1,0 +1,106 @@
+{
+	"app": {
+		"name": "One Page Notes"
+	},
+	"topbar": {
+		"category": {
+			"new":    "Neue Kategorie",
+			"rename": "Kategorie umbenennen",
+			"delete": "Kategorie löschen"
+		},
+		"list": {
+			"sort_alpha":  "Alphabetisch sortieren",
+			"sort_newest": "Neueste zuerst"
+		},
+		"note": {
+			"new":         "Neue Notiz",
+			"editor":      "Editor öffnen",
+			"preview":     "Vorschau",
+			"save":        "Notiz speichern",
+			"permissions": "Berechtigungen verwalten",
+			"publish":     "Öffentliche Sichtbarkeit",
+			"history":     "Änderungsverlauf anzeigen"
+		},
+		"app": {
+			"settings": "Einstellungen",
+			"login":    "Anmelden",
+			"logout":   "Abmelden"
+		}
+	},
+	"category": {
+		"empty":       "Noch keine Kategorien",
+		"placeholder": "Kategoriename"
+	},
+	"note": {
+		"empty_list":    "Keine Notizen in dieser Kategorie",
+		"empty_viewer":  "Notiz auswählen oder neue erstellen",
+		"untitled":      "Ohne Titel",
+		"editor_label":  "Markdown",
+		"preview_label": "Vorschau"
+	},
+	"permissions": {
+		"title":       "Berechtigungen",
+		"can_read":    "Lesen",
+		"can_write":   "Schreiben",
+		"can_see":     "In Liste sichtbar",
+		"public":      "Öffentlich (kein Login nötig)",
+		"add_user":    "Nutzer hinzufügen",
+		"remove_user": "Entfernen"
+	},
+	"settings": {
+		"title":          "Einstellungen",
+		"language":       "Sprache",
+		"theme":          "Design",
+		"themes": {
+			"light":     "Hell",
+			"dark":      "Dunkel",
+			"bear":      "Bear",
+			"solarized": "Solarized",
+			"nord":      "Nord"
+		},
+		"font_size":      "Schriftgröße",
+		"sync":           "Synchronisierung",
+		"sync_now":       "Jetzt synchronisieren",
+		"offline_hint":   "Offline. Änderungen werden automatisch synchronisiert.",
+		"account":        "Konto",
+		"danger_zone":    "Gefahrenzone",
+		"delete_account": "Konto löschen"
+	},
+	"auth": {
+		"sign_in":            "Anmelden",
+		"sign_in_local":      "Mit Passwort anmelden",
+		"sign_in_google":     "Mit Google fortfahren",
+		"sign_in_github":     "Mit GitHub fortfahren",
+		"sign_in_apple":      "Mit Apple fortfahren",
+		"email":              "E-Mail-Adresse",
+		"password":           "Passwort",
+		"register":           "Konto erstellen",
+		"forgot_password":    "Passwort vergessen?",
+		"logout_confirm":     "Wirklich abmelden?"
+	},
+	"history": {
+		"title":    "Änderungsverlauf",
+		"by":       "von",
+		"at":       "am",
+		"restore":  "Diese Version wiederherstellen",
+		"types": {
+			"content":     "Inhalt geändert",
+			"title":       "Titel geändert",
+			"category":    "Kategorie geändert",
+			"permissions": "Berechtigungen geändert"
+		}
+	},
+	"errors": {
+		"save_failed":    "Notiz konnte nicht gespeichert werden",
+		"load_failed":    "Notizen konnten nicht geladen werden",
+		"network":        "Netzwerkfehler",
+		"unauthorized":   "Bitte anmelden um fortzufahren",
+		"conflict":       "Synchronisierungskonflikt – bitte prüfen"
+	},
+	"confirm": {
+		"delete_category": "Kategorie \"{name}\" und alle Notizen löschen?",
+		"delete_note":     "Notiz \"{title}\" löschen?",
+		"yes":             "Ja, löschen",
+		"cancel":          "Abbrechen"
+	}
+}

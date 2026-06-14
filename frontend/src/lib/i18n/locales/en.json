@@ -1,0 +1,106 @@
+{
+	"app": {
+		"name": "One Page Notes"
+	},
+	"topbar": {
+		"category": {
+			"new":    "New category",
+			"rename": "Rename category",
+			"delete": "Delete category"
+		},
+		"list": {
+			"sort_alpha":  "Sort alphabetically",
+			"sort_newest": "Sort by newest"
+		},
+		"note": {
+			"new":         "New note",
+			"editor":      "Open editor",
+			"preview":     "Preview",
+			"save":        "Save note",
+			"permissions": "Manage permissions",
+			"publish":     "Toggle public visibility",
+			"history":     "Show change history"
+		},
+		"app": {
+			"settings": "Settings",
+			"login":    "Sign in",
+			"logout":   "Sign out"
+		}
+	},
+	"category": {
+		"empty":       "No categories yet",
+		"placeholder": "Category name"
+	},
+	"note": {
+		"empty_list":    "No notes in this category",
+		"empty_viewer":  "Select a note or create a new one",
+		"untitled":      "Untitled",
+		"editor_label":  "Markdown",
+		"preview_label": "Preview"
+	},
+	"permissions": {
+		"title":       "Permissions",
+		"can_read":    "Read",
+		"can_write":   "Write",
+		"can_see":     "Visible in list",
+		"public":      "Public (no login required)",
+		"add_user":    "Add user",
+		"remove_user": "Remove"
+	},
+	"settings": {
+		"title":          "Settings",
+		"language":       "Language",
+		"theme":          "Theme",
+		"themes": {
+			"light":     "Light",
+			"dark":      "Dark",
+			"bear":      "Bear",
+			"solarized": "Solarized",
+			"nord":      "Nord"
+		},
+		"font_size":      "Font size",
+		"sync":           "Sync",
+		"sync_now":       "Sync now",
+		"offline_hint":   "You are offline. Changes will sync automatically.",
+		"account":        "Account",
+		"danger_zone":    "Danger zone",
+		"delete_account": "Delete account"
+	},
+	"auth": {
+		"sign_in":            "Sign in",
+		"sign_in_local":      "Sign in with password",
+		"sign_in_google":     "Continue with Google",
+		"sign_in_github":     "Continue with GitHub",
+		"sign_in_apple":      "Continue with Apple",
+		"email":              "Email address",
+		"password":           "Password",
+		"register":           "Create account",
+		"forgot_password":    "Forgot password?",
+		"logout_confirm":     "Sign out?"
+	},
+	"history": {
+		"title":    "Change history",
+		"by":       "by",
+		"at":       "at",
+		"restore":  "Restore this version",
+		"types": {
+			"content":     "Content changed",
+			"title":       "Title changed",
+			"category":    "Category changed",
+			"permissions": "Permissions changed"
+		}
+	},
+	"errors": {
+		"save_failed":    "Could not save note",
+		"load_failed":    "Could not load notes",
+		"network":        "Network error",
+		"unauthorized":   "Please sign in to continue",
+		"conflict":       "Sync conflict – please review"
+	},
+	"confirm": {
+		"delete_category": "Delete category \"{name}\" and all its notes?",
+		"delete_note":     "Delete note \"{title}\"?",
+		"yes":             "Yes, delete",
+		"cancel":          "Cancel"
+	}
+}

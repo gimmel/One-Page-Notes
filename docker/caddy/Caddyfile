@@ -1,0 +1,26 @@
+{
+    email {$CADDY_EMAIL:-admin@localhost}
+}
+
+:80, :443 {
+    # Frontend
+    handle {
+        reverse_proxy frontend:3000
+    }
+
+    # API
+    handle /api/* {
+        reverse_proxy php:9000 {
+            transport fastcgi {
+                root /var/www/backend/public
+                env SCRIPT_FILENAME /var/www/backend/public/index.php
+            }
+        }
+    }
+
+    # Statische Symfony-Assets
+    handle /bundles/* {
+        root * /var/www/backend/public
+        file_server
+    }
+}
